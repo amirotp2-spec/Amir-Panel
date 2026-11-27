@@ -1,0 +1,19 @@
+# build artifacts
+backend/amir-panel
+backend/data/
+frontend/dist/
+frontend/node_modules/
+
+# runtime state
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# environment
+.env
+
+# editor
+.idea/
+.vscode/
+*.swp

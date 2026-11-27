@@ -1,0 +1,17 @@
+services:
+  amir-panel:
+    build: .
+    image: amir-panel:latest
+    container_name: amir-panel
+    restart: unless-stopped
+    ports:
+      - "8080:8080"        # panel UI + API + subscriptions
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data       # database, xray config+binary, backups, logs
+    # The panel runs Xray as a supervised child process (AP_XRAY_MANAGE=child).
+    # No other ports need publishing: proxy inbounds are rendered in the
+    # managed config.json — publish the ports you configure for your inbounds:
+    #   - "443:443"
+    #   - "8443:8443"
